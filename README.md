@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Slotwise
 
-## Getting Started
+Página de reservas para negocios de un solo proveedor: define tus servicios y horarios, comparte tu link, y tus clientes reservan solos.
 
-First, run the development server:
+## Qué hace
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Cuenta de proveedor** con registro/login (contraseña con bcrypt, sesión firmada con JWT en cookie httpOnly).
+- **Servicios**: nombre, duración y precio opcional.
+- **Disponibilidad semanal**: un horario por día de la semana, editable en cualquier momento.
+- **Página pública de reservas** en `tudominio.com/tu-negocio`: el cliente elige servicio, fecha y horario disponible, y confirma con su nombre y correo — sin necesidad de cuenta.
+- **Sin dobles reservas, garantizado por la base de datos**: la tabla de reservas tiene una restricción `EXCLUDE` de Postgres sobre el rango de tiempo de cada reserva confirmada — dos reservas que se crucen para el mismo proveedor son literalmente imposibles a nivel de base de datos, incluso ante una condición de carrera (dos clientes reservando el mismo horario al mismo tiempo).
+- **Zona horaria real**: cada negocio declara su zona horaria (IANA) al registrarse. La conversión entre hora local del negocio y UTC se hace con la API `Intl` nativa del navegador/Node (sin librería externa), así que un horario "9:00 a 18:00" significa lo mismo sin importar en qué zona horaria esté el servidor o el cliente que reserva.
+- **Panel del proveedor**: reservas próximas/todas, cancelar una reserva, copiar el link público.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Por qué es real, no una demo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Este es el primer producto del portafolio que necesita backend genuino: una cita reservada por un cliente debe sobrevivir entre dispositivos y sesiones, algo que `localStorage` no puede resolver. El backend usa **Neon (Postgres serverless)** vía Vercel, con:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Contraseñas con **bcrypt** (nunca en texto plano).
+- Sesiones con **JWT firmado** (`jose`), cookie httpOnly/secure — no hay sesiones en memoria del servidor.
+- Prevención de dobles reservas a nivel de **restricción de base de datos** (`EXCLUDE USING gist`), no solo validación en la aplicación — la app también verifica antes de insertar, pero la garantía real viene de la base de datos.
+- Conversión de zona horaria con matemática real (`Intl.DateTimeFormat` + cálculo de offset), verificada con un caso de prueba end-to-end contra la base de datos real (no mockeada).
 
-## Learn More
+Verificado con un flujo completo automatizado contra la base de datos de producción: registro → crear servicio → configurar disponibilidad → reservar como cliente en un contexto de navegador separado → verificar que la reserva aparece en el panel → intentar reservar el mismo horario de nuevo (se bloquea correctamente) → cancelar → confirmar que el horario vuelve a estar disponible.
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.js 16 (App Router, Route Handlers), TypeScript, Tailwind CSS 4, React 19, Neon Postgres (`@neondatabase/serverless`), `bcryptjs`, `jose`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estructura
 
-## Deploy on Vercel
+- `lib/schema.sql` — esquema completo: tablas, índices, y la restricción `EXCLUDE` anti-doble-reserva.
+- `lib/db.ts` — cliente de Neon.
+- `lib/jwt.ts` / `lib/auth.ts` / `lib/session.ts` — sesión (JWT) y contraseñas (bcrypt), separados para que `proxy.ts` (Edge runtime) no cargue bcrypt.
+- `lib/timezone.ts` — conversión de hora local ↔ UTC para una zona IANA arbitraria, sin dependencias.
+- `lib/slots.ts` — cálculo de horarios disponibles: disponibilidad semanal menos reservas existentes menos horarios ya pasados.
+- `proxy.ts` — protege `/dashboard/**`, redirige a `/login` sin sesión válida.
+- `app/api/**` — endpoints de autenticación, servicios, disponibilidad, reservas (privados) y la API pública de reservas (`/api/public/[slug]/**`).
+- `app/[slug]/page.tsx` + `components/BookingPageView.tsx` — la página pública de reservas.
+- `app/dashboard/**` — panel del proveedor.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estado
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Completo y funcional. Verificado con build, lint, y un flujo end-to-end completo contra la base de datos Neon real (no local ni mockeada), incluyendo el caso de doble-reserva y la restricción de base de datos que lo previene.
+
+## Pendientes
+
+Ninguno bloqueante. Posibles mejoras futuras: múltiples franjas horarias por día (turno mañana/tarde), notificaciones por correo al confirmar/cancelar, exportar reservas a CSV.

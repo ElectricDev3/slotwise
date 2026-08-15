@@ -42,3 +42,8 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# marketplace integration agent-skill docs (auto-installed, not app code)
+.agents/
+.claude/
+skills-lock.json

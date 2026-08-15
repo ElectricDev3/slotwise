@@ -54,12 +54,20 @@ export function BookingPageView({ slug }: { slug: string }) {
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (!serviceId || !date) return;
+    let ignore = false;
     setLoadingSlots(true);
     setSelectedSlot(null);
     fetch(`/api/public/${slug}/slots?serviceId=${serviceId}&date=${date}`)
       .then((res) => res.json())
-      .then((data) => setSlots(data.slots ?? []))
-      .finally(() => setLoadingSlots(false));
+      .then((data) => {
+        if (!ignore) setSlots(data.slots ?? []);
+      })
+      .finally(() => {
+        if (!ignore) setLoadingSlots(false);
+      });
+    return () => {
+      ignore = true;
+    };
   }, [slug, serviceId, date]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
