@@ -66,24 +66,24 @@ export function ServicesView() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900">Servicios</h1>
-        <p className="text-sm text-slate-500">Los servicios que ofreces, con su duración y precio opcional.</p>
+        <h1 className="font-display text-xl font-semibold tracking-tight text-ink">Servicios</h1>
+        <p className="text-sm text-ink-soft">Los servicios que ofreces, con su duración y precio opcional.</p>
       </div>
 
-      <form onSubmit={handleAdd} className="mb-6 rounded-lg border border-slate-200 bg-white p-5">
+      <form onSubmit={handleAdd} className="ticket-card mb-6 p-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
           <label className="sm:col-span-2">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Nombre</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Nombre</span>
             <input
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ej. Corte de cabello"
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
           <label>
-            <span className="mb-1 block text-xs font-medium text-slate-600">Duración (min)</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Duración (min)</span>
             <input
               type="number"
               min={5}
@@ -91,11 +91,11 @@ export function ServicesView() {
               required
               value={duration}
               onChange={(e) => setDuration(Number(e.target.value))}
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="font-data w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
           <label>
-            <span className="mb-1 block text-xs font-medium text-slate-600">Precio (opcional)</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Precio (opcional)</span>
             <input
               type="number"
               min={0}
@@ -103,29 +103,29 @@ export function ServicesView() {
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               placeholder="0.00"
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="font-data w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
         </div>
-        {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-2 text-sm text-rust">{error}</p>}
         <Button type="submit" disabled={submitting} className="mt-3">
           <Plus size={14} /> Agregar servicio
         </Button>
       </form>
 
       {loading ? (
-        <p className="text-sm text-slate-400">Cargando…</p>
+        <p className="text-sm text-ink-soft">Cargando…</p>
       ) : services.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="border border-dashed border-line bg-paper-raised p-8 text-center text-sm text-ink-soft">
           Todavía no tienes servicios. Agrega el primero arriba.
         </div>
       ) : (
         <div className="space-y-2">
           {services.map((s) => (
-            <div key={s.id} className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-4">
+            <div key={s.id} className="flex items-center justify-between border border-line bg-paper-raised p-4">
               <div>
-                <p className="text-sm font-medium text-slate-900">{s.name}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm font-medium text-ink">{s.name}</p>
+                <p className="font-data text-xs text-ink-soft">
                   {s.duration_minutes} min · {formatPrice(s.price_cents)}
                 </p>
               </div>

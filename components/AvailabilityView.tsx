@@ -65,44 +65,48 @@ export function AvailabilityView() {
     setSaved(true);
   }
 
-  if (loading) return <p className="text-sm text-slate-400">Cargando…</p>;
+  if (loading) return <p className="text-sm text-ink-soft">Cargando…</p>;
 
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900">Disponibilidad</h1>
-        <p className="text-sm text-slate-500">Define tu horario semanal de atención, en tu zona horaria de negocio.</p>
+        <h1 className="font-display text-xl font-semibold tracking-tight text-ink">Disponibilidad</h1>
+        <p className="text-sm text-ink-soft">Define tu horario semanal de atención, en tu zona horaria de negocio.</p>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-5">
-        <div className="space-y-2">
+      <div className="ticket-card p-5">
+        <p className="eyebrow mb-3">Tablero semanal</p>
+        <div className="divide-y divide-line">
           {WEEKDAY_LABELS.map((label, weekday) => {
             const row = rows[weekday];
             return (
-              <div key={label} className="flex items-center gap-3">
-                <label className="flex w-32 shrink-0 items-center gap-2 text-sm text-slate-700">
+              <div key={label} className="flex flex-wrap items-center gap-3 py-2.5">
+                <label className="flex w-32 shrink-0 items-center gap-2 text-sm text-ink">
                   <input
                     type="checkbox"
                     checked={row.enabled}
                     onChange={(e) => updateRow(weekday, { enabled: e.target.checked })}
-                    className="rounded border-slate-300"
+                    className="border-ink/40 text-marigold-dark accent-marigold-dark"
                   />
-                  {label}
+                  <span className="font-data text-xs uppercase tracking-wide text-ink-soft">
+                    {label.slice(0, 3)}
+                  </span>
+                  <span className="hidden sm:inline">{label}</span>
                 </label>
                 <input
                   type="time"
                   value={row.start_time}
                   disabled={!row.enabled}
                   onChange={(e) => updateRow(weekday, { start_time: e.target.value })}
-                  className="rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-900 disabled:opacity-40"
+                  className="font-data border border-ink/30 bg-paper-raised px-2 py-1 text-sm text-ink disabled:opacity-40"
                 />
-                <span className="text-slate-400">–</span>
+                <span className="text-ink-soft">–</span>
                 <input
                   type="time"
                   value={row.end_time}
                   disabled={!row.enabled}
                   onChange={(e) => updateRow(weekday, { end_time: e.target.value })}
-                  className="rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-900 disabled:opacity-40"
+                  className="font-data border border-ink/30 bg-paper-raised px-2 py-1 text-sm text-ink disabled:opacity-40"
                 />
               </div>
             );

@@ -36,45 +36,46 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6">
+    <div className="flex min-h-screen items-center justify-center bg-paper px-6">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex justify-center">
           <Logo />
         </div>
-        <form onSubmit={handleSubmit} className="rounded-lg border border-slate-200 bg-white p-6">
-          <h1 className="mb-4 text-lg font-semibold text-slate-900">Inicia sesión</h1>
+        <form onSubmit={handleSubmit} className="ticket-card p-6">
+          <p className="eyebrow mb-1 text-marigold-dark">Acceso de proveedor</p>
+          <h1 className="mb-4 font-display text-lg font-semibold text-ink">Inicia sesión</h1>
 
           <label className="mb-3 block">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Correo</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Correo</span>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
 
           <label className="mb-4 block">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Contraseña</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Contraseña</span>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
 
-          {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="mb-3 text-sm text-rust">{error}</p>}
 
           <Button type="submit" disabled={loading} className="w-full">
             {loading ? "Entrando…" : "Entrar"}
           </Button>
 
-          <p className="mt-4 text-center text-sm text-slate-500">
+          <p className="mt-4 text-center text-sm text-ink-soft">
             ¿No tienes cuenta?{" "}
-            <Link href="/signup" className="font-medium text-slate-900 underline">
+            <Link href="/signup" className="font-medium text-ink underline">
               Créala aquí
             </Link>
           </p>

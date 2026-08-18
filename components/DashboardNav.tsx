@@ -22,10 +22,10 @@ export function DashboardNav({ businessName, slug }: { businessName: string; slu
   }
 
   return (
-    <aside className="border-b border-slate-200 bg-white px-6 py-4 lg:w-56 lg:shrink-0 lg:border-b-0 lg:border-r lg:px-4 lg:py-6">
+    <aside className="border-b border-ink/15 bg-ink px-6 py-4 text-paper lg:w-56 lg:shrink-0 lg:border-b-0 lg:border-r lg:px-4 lg:py-6">
       <div className="mb-6 leading-tight">
-        <p className="text-sm font-semibold text-slate-900">{businessName}</p>
-        <p className="text-xs text-slate-400">/{slug}</p>
+        <p className="font-display text-sm font-semibold text-paper">{businessName}</p>
+        <p className="eyebrow text-marigold/80">/{slug}</p>
       </div>
 
       <nav className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
@@ -35,8 +35,10 @@ export function DashboardNav({ businessName, slug }: { businessName: string; slu
             <Link
               key={item.href}
               href={item.href}
-              className={`flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"
+              className={`flex shrink-0 items-center gap-2 border-l-2 px-3 py-2 font-data text-xs uppercase tracking-wide transition-colors ${
+                active
+                  ? "border-marigold bg-paper/5 text-marigold"
+                  : "border-transparent text-paper/60 hover:border-paper/30 hover:text-paper"
               }`}
             >
               <item.icon size={15} />
@@ -48,7 +50,7 @@ export function DashboardNav({ businessName, slug }: { businessName: string; slu
 
       <button
         onClick={handleLogout}
-        className="mt-6 flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100"
+        className="mt-6 flex items-center gap-2 border-l-2 border-transparent px-3 py-2 font-data text-xs uppercase tracking-wide text-paper/50 hover:border-paper/30 hover:text-paper"
       >
         <LogOut size={15} />
         Cerrar sesión

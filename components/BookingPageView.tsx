@@ -107,55 +107,68 @@ export function BookingPageView({ slug }: { slug: string }) {
 
   if (notFound) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6 text-center">
-        <p className="text-sm text-slate-500">No encontramos esta página de reservas.</p>
+      <div className="flex min-h-screen items-center justify-center bg-paper px-6 text-center">
+        <p className="text-sm text-ink-soft">No encontramos esta página de reservas.</p>
       </div>
     );
   }
 
   if (!provider) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <Loader2 size={20} className="animate-spin text-slate-400" />
+      <div className="flex min-h-screen items-center justify-center bg-paper">
+        <Loader2 size={20} className="animate-spin text-ink-soft" />
       </div>
     );
   }
 
   if (confirmed && selectedSlot) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6">
-        <div className="w-full max-w-sm rounded-lg border border-slate-200 bg-white p-6 text-center">
-          <CalendarCheck size={28} className="mx-auto text-emerald-600" />
-          <h1 className="mt-3 text-lg font-semibold text-slate-900">¡Reserva confirmada!</h1>
-          <p className="mt-2 text-sm text-slate-600">
-            {selectedService?.name} con {provider.businessName}
-          </p>
-          <p className="mt-1 text-sm text-slate-600">
-            {new Intl.DateTimeFormat("es-MX", {
-              timeZone: provider.timezone,
-              dateStyle: "full",
-              timeStyle: "short",
-            }).format(new Date(selectedSlot.start))}
-          </p>
-          <p className="mt-4 text-xs text-slate-400">Enviamos los detalles a {clientEmail}.</p>
+      <div className="flex min-h-screen items-center justify-center bg-paper px-6">
+        <div className="ticket-card w-full max-w-sm p-0 text-center">
+          <div className="px-6 pt-6">
+            <CalendarCheck size={26} className="mx-auto text-moss" />
+            <h1 className="mt-3 font-display text-xl font-semibold text-ink">¡Reserva confirmada!</h1>
+            <p className="mt-2 text-sm text-ink-soft">
+              {selectedService?.name} con {provider.businessName}
+            </p>
+          </div>
+          <div className="ticket-perforation mt-5 px-6 py-4">
+            <p className="font-data text-2xl text-ink">
+              {new Intl.DateTimeFormat("es-MX", {
+                timeZone: provider.timezone,
+                hour: "2-digit",
+                minute: "2-digit",
+              }).format(new Date(selectedSlot.start))}
+            </p>
+            <p className="mt-1 text-xs text-ink-soft">
+              {new Intl.DateTimeFormat("es-MX", {
+                timeZone: provider.timezone,
+                dateStyle: "full",
+              }).format(new Date(selectedSlot.start))}
+            </p>
+            <p className="mt-4 pb-2 text-xs text-ink-soft/70">Enviamos los detalles a {clientEmail}.</p>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-6 py-10">
+    <div className="min-h-screen bg-paper px-6 py-10">
       <div className="mx-auto max-w-md">
-        <h1 className="text-center text-xl font-semibold tracking-tight text-slate-900">{provider.businessName}</h1>
-        <p className="mb-6 text-center text-sm text-slate-500">Reserva tu cita en unos pasos.</p>
+        <p className="eyebrow text-center text-marigold-dark">Página de reservas</p>
+        <h1 className="mt-1 text-center font-display text-2xl font-semibold tracking-tight text-ink">
+          {provider.businessName}
+        </h1>
+        <p className="mb-6 text-center text-sm text-ink-soft">Reserva tu cita en unos pasos.</p>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-5">
+        <div className="ticket-card p-5">
           <label className="mb-3 block">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Servicio</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Servicio</span>
             <select
               value={serviceId ?? ""}
               onChange={(e) => setServiceId(e.target.value)}
-              className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             >
               {services.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -166,32 +179,30 @@ export function BookingPageView({ slug }: { slug: string }) {
           </label>
 
           <label className="mb-4 block">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Fecha</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Fecha</span>
             <input
               type="date"
               value={date}
               min={todayInputValue()}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
 
-          <p className="mb-2 text-xs font-medium text-slate-600">Horarios disponibles</p>
+          <p className="eyebrow mb-2">Horarios disponibles</p>
           {loadingSlots ? (
-            <p className="text-sm text-slate-400">Buscando horarios…</p>
+            <p className="text-sm text-ink-soft">Buscando horarios…</p>
           ) : slots.length === 0 ? (
-            <p className="text-sm text-slate-400">No hay horarios disponibles ese día.</p>
+            <p className="text-sm text-ink-soft">No hay horarios disponibles ese día.</p>
           ) : (
             <div className="grid grid-cols-3 gap-1.5">
               {slots.map((slot) => (
                 <button
                   key={slot.start}
+                  type="button"
                   onClick={() => setSelectedSlot(slot)}
-                  className={`rounded-md border px-2 py-1.5 text-xs font-medium transition-colors ${
-                    selectedSlot?.start === slot.start
-                      ? "border-slate-900 bg-slate-900 text-white"
-                      : "border-slate-300 text-slate-700 hover:bg-slate-50"
-                  }`}
+                  data-selected={selectedSlot?.start === slot.start}
+                  className="flap-tile font-data px-2 py-2 text-xs font-bold"
                 >
                   {new Intl.DateTimeFormat("es-MX", {
                     timeZone: provider.timezone,
@@ -204,27 +215,27 @@ export function BookingPageView({ slug }: { slug: string }) {
           )}
 
           {selectedSlot && (
-            <form onSubmit={handleBook} className="mt-5 border-t border-slate-100 pt-4">
+            <form onSubmit={handleBook} className="mt-5 border-t border-line pt-4">
               <label className="mb-3 block">
-                <span className="mb-1 block text-xs font-medium text-slate-600">Tu nombre</span>
+                <span className="mb-1 block text-xs font-medium text-ink-soft">Tu nombre</span>
                 <input
                   required
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+                  className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
                 />
               </label>
               <label className="mb-3 block">
-                <span className="mb-1 block text-xs font-medium text-slate-600">Tu correo</span>
+                <span className="mb-1 block text-xs font-medium text-ink-soft">Tu correo</span>
                 <input
                   type="email"
                   required
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
-                  className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+                  className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
                 />
               </label>
-              {bookError && <p className="mb-3 text-sm text-red-600">{bookError}</p>}
+              {bookError && <p className="mb-3 text-sm text-rust">{bookError}</p>}
               <Button type="submit" disabled={submitting} className="w-full">
                 {submitting ? "Confirmando…" : "Confirmar reserva"}
               </Button>

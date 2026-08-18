@@ -44,17 +44,17 @@ export function BookingsView() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900">Reservas</h1>
-        <p className="text-sm text-slate-500">Todos los horarios se muestran en tu zona horaria de negocio.</p>
+        <h1 className="font-display text-xl font-semibold tracking-tight text-ink">Reservas</h1>
+        <p className="text-sm text-ink-soft">Todos los horarios se muestran en tu zona horaria de negocio.</p>
       </div>
 
-      <div className="mb-4 flex gap-1 rounded-md bg-slate-100 p-1 w-fit">
+      <div className="mb-4 flex w-fit gap-1 border border-ink/20 bg-paper-raised p-1">
         {(["upcoming", "all"] as const).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-              tab === t ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
+            className={`px-3 py-1.5 font-data text-xs uppercase tracking-wide transition-colors ${
+              tab === t ? "bg-ink text-marigold" : "text-ink-soft hover:text-ink"
             }`}
           >
             {t === "upcoming" ? "Próximas" : "Todas"}
@@ -63,42 +63,47 @@ export function BookingsView() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-slate-400">Cargando…</p>
+        <p className="text-sm text-ink-soft">Cargando…</p>
       ) : visible.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="border border-dashed border-line bg-paper-raised p-8 text-center text-sm text-ink-soft">
           {tab === "upcoming" ? "No tienes reservas próximas." : "Todavía no hay reservas."}
         </div>
       ) : (
         <div className="space-y-3">
           {visible.map((b) => (
-            <div key={b.id} className="rounded-lg border border-slate-200 bg-white p-4">
-              <div className="flex items-start justify-between gap-3">
+            <div key={b.id} className="flex items-start justify-between gap-3 border border-line bg-paper-raised p-4">
+              <div className="flex min-w-0 gap-4">
+                <div className="shrink-0 border-r border-line pr-4 text-right">
+                  <p className="font-data text-lg leading-none text-ink">
+                    {formatInTimeZone(new Date(b.start_at), timezone).split(",").pop()?.trim()}
+                  </p>
+                </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900">{b.service_name}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+                  <p className="text-sm font-medium text-ink">{b.service_name}</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-soft">
                     <CalendarClock size={13} /> {formatInTimeZone(new Date(b.start_at), timezone)}
                   </p>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-soft">
                     <User size={13} /> {b.client_name}
                   </p>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-soft">
                     <Mail size={13} /> {b.client_email}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                      b.status === "confirmed" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
-                    }`}
-                  >
-                    {b.status === "confirmed" ? "Confirmada" : "Cancelada"}
-                  </span>
-                  {b.status === "confirmed" && (
-                    <Button variant="danger" onClick={() => handleCancel(b.id)} className="!px-2.5">
-                      <X size={14} />
-                    </Button>
-                  )}
-                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <span
+                  className={`font-data px-2 py-0.5 text-[11px] tracking-wide ${
+                    b.status === "confirmed" ? "bg-moss/10 text-moss" : "bg-ink/5 text-ink-soft"
+                  }`}
+                >
+                  {b.status === "confirmed" ? "CONFIRMADA" : "CANCELADA"}
+                </span>
+                {b.status === "confirmed" && (
+                  <Button variant="danger" onClick={() => handleCancel(b.id)} className="!px-2.5">
+                    <X size={14} />
+                  </Button>
+                )}
               </div>
             </div>
           ))}

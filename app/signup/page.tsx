@@ -45,54 +45,55 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-paper px-6 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex justify-center">
           <Logo />
         </div>
-        <form onSubmit={handleSubmit} className="rounded-lg border border-slate-200 bg-white p-6">
-          <h1 className="mb-4 text-lg font-semibold text-slate-900">Crea tu cuenta</h1>
+        <form onSubmit={handleSubmit} className="ticket-card p-6">
+          <p className="eyebrow mb-1 text-marigold-dark">Nuevo proveedor</p>
+          <h1 className="mb-4 font-display text-lg font-semibold text-ink">Crea tu cuenta</h1>
 
           <label className="mb-3 block">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Nombre de tu negocio</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Nombre de tu negocio</span>
             <input
               required
               value={businessName}
               onChange={(e) => setBusinessName(e.target.value)}
               placeholder="Ej. Estudio Luna"
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
 
           <label className="mb-3 block">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Correo</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Correo</span>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
 
           <label className="mb-3 block">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Contraseña</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Contraseña</span>
             <input
               type="password"
               required
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             />
           </label>
 
           <label className="mb-4 block">
-            <span className="mb-1 block text-xs font-medium text-slate-600">Zona horaria de tu negocio</span>
+            <span className="mb-1 block text-xs font-medium text-ink-soft">Zona horaria de tu negocio</span>
             <select
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              className="w-full border border-ink/30 bg-paper-raised px-2.5 py-1.5 text-sm text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-marigold/30"
             >
               {COMMON_TIMEZONES.map((tz) => (
                 <option key={tz.value} value={tz.value}>
@@ -102,15 +103,15 @@ export default function SignupPage() {
             </select>
           </label>
 
-          {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="mb-3 text-sm text-rust">{error}</p>}
 
           <Button type="submit" disabled={loading} className="w-full">
             {loading ? "Creando…" : "Crear cuenta"}
           </Button>
 
-          <p className="mt-4 text-center text-sm text-slate-500">
+          <p className="mt-4 text-center text-sm text-ink-soft">
             ¿Ya tienes cuenta?{" "}
-            <Link href="/login" className="font-medium text-slate-900 underline">
+            <Link href="/login" className="font-medium text-ink underline">
               Inicia sesión
             </Link>
           </p>

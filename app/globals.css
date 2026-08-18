@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
+/*
+  Slotwise — "Departures Board" identity.
+  A single-provider booking page is, at heart, a timetable: services depart
+  at fixed intervals and a client claims one. The visual language borrows
+  from station departure boards and boarding passes — split-flap tiles for
+  time slots, ticket-stub cards, and signage typography for structure —
+  instead of generic SaaS chrome.
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #1c1a17;
+  --ink-soft: #6b655a;
+  --paper: #f7f2e7;
+  --paper-raised: #fffdf8;
+  --marigold: #e8a33d;
+  --marigold-dark: #c97e1e;
+  --rust: #b8472b;
+  --moss: #4b6650;
+  --line: #ded2b0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-marigold: var(--marigold);
+  --color-marigold-dark: var(--marigold-dark);
+  --color-rust: var(--rust);
+  --color-moss: var(--moss);
+  --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-data: var(--font-data);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.font-data {
+  font-family: var(--font-data), "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ticket / boarding-pass card: a hairline-bordered surface with a
+   die-cut notch on each long edge, evoking a torn stub. */
+.ticket-card {
+  position: relative;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+}
+
+.ticket-card::before,
+.ticket-card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transform: translateY(-50%);
+}
+
+.ticket-card::before {
+  left: -9px;
+}
+
+.ticket-card::after {
+  right: -9px;
+}
+
+.ticket-card > .ticket-perforation {
+  border-top: 1px dashed var(--line);
+}
+
+/* Split-flap slot tile */
+.flap-tile {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.flap-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.flap-tile[data-selected="true"] {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--ink);
+}
+
+.flap-tile:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-tile:not(:disabled):hover {
+    transform: none;
+  }
+}
+
+/* One-shot flip-in used by the departures board on the landing hero */
+@keyframes flap-in {
+  0% { transform: rotateX(-90deg); opacity: 0; }
+  60% { transform: rotateX(8deg); opacity: 1; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+.flap-in {
+  transform-origin: top center;
+  animation: flap-in 0.6s ease-out both;
+  animation-delay: var(--flap-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-in {
+    animation: none;
+  }
+}
+
+/* Signage-style section eyebrow */
+.eyebrow {
+  font-family: var(--font-data), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
